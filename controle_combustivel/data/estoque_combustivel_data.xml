@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sequência para Abastecimentos -->
+        <record id="seq_abastecimento" model="ir.sequence">
+            <field name="name">Sequência de Abastecimentos</field>
+            <field name="code">controle.abastecimento</field>
+            <field name="prefix">ABAST</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Sequência para Entradas de Combustível -->
+        <record id="seq_entrada_combustivel" model="ir.sequence">
+            <field name="name">Sequência de Entradas de Combustível</field>
+            <field name="code">controle.entrada.combustivel</field>
+            <field name="prefix">ENT</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Estoque de Combustível Padrão (Tanque 6.000L) -->
+        <record id="estoque_combustivel_default" model="controle.estoque.combustivel">
+            <field name="descricao">Tanque Principal de Combustível</field>
+            <field name="capacidade_maxima">6000.0</field>
+            <field name="estoque_atual">0.0</field>
+            <field name="estoque_minimo">500.0</field>
+        </record>
+    </data>
+</odoo>

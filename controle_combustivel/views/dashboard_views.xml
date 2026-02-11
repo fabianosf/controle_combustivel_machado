@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Graph View - Consumo por Veículo -->
+    <record id="view_abastecimento_graph_veiculo" model="ir.ui.view">
+        <field name="name">controle.abastecimento.graph.veiculo</field>
+        <field name="model">controle.abastecimento</field>
+        <field name="arch" type="xml">
+            <graph string="Consumo por Veículo" type="bar" stacked="False">
+                <field name="veiculo_id"/>
+                <field name="litros" type="measure"/>
+                <field name="valor_total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Graph View - Consumo por Período -->
+    <record id="view_abastecimento_graph_periodo" model="ir.ui.view">
+        <field name="name">controle.abastecimento.graph.periodo</field>
+        <field name="model">controle.abastecimento</field>
+        <field name="arch" type="xml">
+            <graph string="Consumo por Período" type="line">
+                <field name="data_hora" interval="month"/>
+                <field name="litros" type="measure"/>
+                <field name="valor_total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Graph View - Distribuição por Motorista -->
+    <record id="view_abastecimento_graph_motorista" model="ir.ui.view">
+        <field name="name">controle.abastecimento.graph.motorista</field>
+        <field name="model">controle.abastecimento</field>
+        <field name="arch" type="xml">
+            <graph string="Consumo por Motorista" type="pie">
+                <field name="motorista_id"/>
+                <field name="litros" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Pivot View - Análise Completa -->
+    <record id="view_abastecimento_pivot" model="ir.ui.view">
+        <field name="name">controle.abastecimento.pivot</field>
+        <field name="model">controle.abastecimento</field>
+        <field name="arch" type="xml">
+            <pivot string="Análise de Abastecimentos">
+                <field name="veiculo_id" type="row"/>
+                <field name="motorista_id" type="row"/>
+                <field name="data_hora" interval="month" type="col"/>
+                <field name="litros" type="measure"/>
+                <field name="valor_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Action - Gráfico de Consumo por Veículo -->
+    <record id="action_graph_consumo_veiculo" model="ir.actions.act_window">
+        <field name="name">Consumo por Veículo</field>
+        <field name="res_model">controle.abastecimento</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="view_id" ref="view_abastecimento_graph_veiculo"/>
+        <field name="domain">[('state', '=', 'confirmado')]</field>
+        <field name="context">{'search_default_confirmado': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Análise de consumo por veículo
+            </p>
+            <p>
+                Este gráfico mostra o consumo de combustível por veículo/equipamento.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action - Gráfico de Evolução Temporal -->
+    <record id="action_graph_evolucao_temporal" model="ir.actions.act_window">
+        <field name="name">Evolução do Consumo</field>
+        <field name="res_model">controle.abastecimento</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="view_id" ref="view_abastecimento_graph_periodo"/>
+        <field name="domain">[('state', '=', 'confirmado')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Evolução do consumo ao longo do tempo
+            </p>
+            <p>
+                Este gráfico mostra como o consumo evoluiu ao longo dos meses.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action - Gráfico por Motorista -->
+    <record id="action_graph_motorista" model="ir.actions.act_window">
+        <field name="name">Consumo por Motorista</field>
+        <field name="res_model">controle.abastecimento</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="view_id" ref="view_abastecimento_graph_motorista"/>
+        <field name="domain">[('state', '=', 'confirmado')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Distribuição de consumo por motorista
+            </p>
+            <p>
+                Este gráfico mostra a distribuição do consumo entre os motoristas.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action - Análise Pivot -->
+    <record id="action_pivot_analise" model="ir.actions.act_window">
+        <field name="name">Análise Detalhada</field>
+        <field name="res_model">controle.abastecimento</field>
+        <field name="view_mode">pivot,graph,tree</field>
+        <field name="view_id" ref="view_abastecimento_pivot"/>
+        <field name="domain">[('state', '=', 'confirmado')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Análise multidimensional de abastecimentos
+            </p>
+            <p>
+                Use a tabela dinâmica para analisar os dados de diferentes perspectivas.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action - Dashboard (Visão geral com gráficos e pivot) -->
+    <record id="action_dashboard_combustivel" model="ir.actions.act_window">
+        <field name="name">Dashboard de Combustível</field>
+        <field name="res_model">controle.abastecimento</field>
+        <field name="view_mode">graph,pivot,tree</field>
+        <field name="view_id" ref="view_abastecimento_graph_veiculo"/>
+        <field name="domain">[('state', '=', 'confirmado')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Dashboard de Combustível
+            </p>
+            <p>
+                Visualize gráficos de consumo, análise por veículo, motorista e período.
+                Alterne entre as visualizações usando os ícones no topo.
+            </p>
+        </field>
+    </record>
+</odoo>

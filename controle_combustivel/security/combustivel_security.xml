@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Grupo: Motorista -->
+        <record id="group_combustivel_motorista" model="res.groups">
+            <field name="name">Controle Combustível / Motorista</field>
+            <field name="comment">Motorista - Registra abastecimentos sem alterar estoque manualmente</field>
+        </record>
+
+        <!-- Grupo: Analista -->
+        <record id="group_combustivel_analista" model="res.groups">
+            <field name="name">Controle Combustível / Analista</field>
+            <field name="implied_ids" eval="[(4, ref('group_combustivel_motorista'))]"/>
+            <field name="comment">Analista - Visualiza relatórios e dados completos</field>
+        </record>
+
+        <!-- Grupo: Administrador -->
+        <record id="group_combustivel_admin" model="res.groups">
+            <field name="name">Controle Combustível / Administrador</field>
+            <field name="implied_ids" eval="[(4, ref('group_combustivel_analista'))]"/>
+            <field name="comment">Administrador - Acesso total ao módulo</field>
+        </record>
+
+        <!-- Record Rules para Motorista -->
+        <!-- Motoristas só podem ver seus próprios abastecimentos -->
+        <record id="abastecimento_motorista_rule" model="ir.rule">
+            <field name="name">Abastecimento: Motorista vê apenas seus registros</field>
+            <field name="model_id" ref="model_controle_abastecimento"/>
+            <field name="domain_force">[('usuario_responsavel_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_combustivel_motorista'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Analistas podem ver todos os abastecimentos -->
+        <record id="abastecimento_analista_rule" model="ir.rule">
+            <field name="name">Abastecimento: Analista vê todos os registros</field>
+            <field name="model_id" ref="model_controle_abastecimento"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_combustivel_analista'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- Administradores têm acesso total -->
+        <record id="abastecimento_admin_rule" model="ir.rule">
+            <field name="name">Abastecimento: Admin acesso total</field>
+            <field name="model_id" ref="model_controle_abastecimento"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_combustivel_admin'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- Record Rules para Estoque - Apenas leitura para Motorista e Analista -->
+        <record id="estoque_combustivel_motorista_rule" model="ir.rule">
+            <field name="name">Estoque: Motorista apenas leitura</field>
+            <field name="model_id" ref="model_controle_estoque_combustivel"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_combustivel_motorista'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="estoque_combustivel_analista_rule" model="ir.rule">
+            <field name="name">Estoque: Analista apenas leitura</field>
+            <field name="model_id" ref="model_controle_estoque_combustivel"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_combustivel_analista'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="estoque_combustivel_admin_rule" model="ir.rule">
+            <field name="name">Estoque: Admin acesso total</field>
+            <field name="model_id" ref="model_controle_estoque_combustivel"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_combustivel_admin'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <!-- Record Rules para Entradas - Apenas Admin pode criar/editar -->
+        <record id="entrada_combustivel_motorista_rule" model="ir.rule">
+            <field name="name">Entrada: Motorista apenas leitura</field>
+            <field name="model_id" ref="model_controle_entrada_combustivel"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_combustivel_motorista'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="entrada_combustivel_analista_rule" model="ir.rule">
+            <field name="name">Entrada: Analista apenas leitura</field>
+            <field name="model_id" ref="model_controle_entrada_combustivel"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_combustivel_analista'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="entrada_combustivel_admin_rule" model="ir.rule">
+            <field name="name">Entrada: Admin acesso total</field>
+            <field name="model_id" ref="model_controle_entrada_combustivel"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_combustivel_admin'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+    </data>
+</odoo>

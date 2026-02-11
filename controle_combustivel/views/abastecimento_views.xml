@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View - Lista de Abastecimentos -->
+    <record id="view_abastecimento_tree" model="ir.ui.view">
+        <field name="name">controle.abastecimento.tree</field>
+        <field name="model">controle.abastecimento</field>
+        <field name="arch" type="xml">
+            <list string="Abastecimentos" decoration-success="state=='confirmado'" decoration-muted="state=='cancelado'">
+                <field name="name"/>
+                <field name="data_hora"/>
+                <field name="veiculo_id"/>
+                <field name="placa"/>
+                <field name="motorista_id"/>
+                <field name="litros" sum="Total de Litros"/>
+                <field name="valor_total" sum="Valor Total"/>
+                <field name="state" widget="badge" decoration-success="state=='confirmado'" decoration-danger="state=='cancelado'" decoration-info="state=='rascunho'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View - Formulário de Abastecimento -->
+    <record id="view_abastecimento_form" model="ir.ui.view">
+        <field name="name">controle.abastecimento.form</field>
+        <field name="model">controle.abastecimento</field>
+        <field name="arch" type="xml">
+            <form string="Abastecimento">
+                <header>
+                    <button name="action_confirmar" string="Confirmar" type="object"
+                            class="oe_highlight" invisible="state != 'rascunho'"/>
+                    <button name="action_cancelar" string="Cancelar" type="object"
+                            invisible="state == 'cancelado'"/>
+                    <button name="action_voltar_rascunho" string="Voltar para Rascunho" type="object"
+                            invisible="state != 'cancelado'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="rascunho,confirmado"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Informações do Veículo">
+                            <field name="veiculo_id" options="{'no_create': True}"/>
+                            <field name="placa" readonly="1"/>
+                            <field name="data_hora"/>
+                        </group>
+                        <group string="Medição">
+                            <field name="tipo_medida"/>
+                            <field name="horimetro_odometro"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Informações do Abastecimento">
+                            <field name="litros"/>
+                            <field name="valor_por_litro"/>
+                            <field name="valor_total" readonly="1" class="oe_read_only"/>
+                        </group>
+                        <group string="Responsáveis">
+                            <field name="motorista_id" options="{'no_create': True}"/>
+                            <field name="usuario_responsavel_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="observacoes" placeholder="Observações adicionais sobre o abastecimento..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View - Filtros e Buscas -->
+    <record id="view_abastecimento_search" model="ir.ui.view">
+        <field name="name">controle.abastecimento.search</field>
+        <field name="model">controle.abastecimento</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="veiculo_id"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action - Ação para abrir a tela de Abastecimentos -->
+    <record id="action_abastecimento" model="ir.actions.act_window">
+        <field name="name">Abastecimentos</field>
+        <field name="res_model">controle.abastecimento</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_abastecimento_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Registre um novo abastecimento
+            </p>
+            <p>
+                Clique no botão "Criar" para registrar um novo abastecimento de veículo/equipamento.
+            </p>
+        </field>
+    </record>
+</odoo>

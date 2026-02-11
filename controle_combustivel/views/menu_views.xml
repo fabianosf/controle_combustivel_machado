@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu Principal -->
+    <menuitem id="menu_controle_combustivel_root"
+              name="Controle Combustível"
+              sequence="10"
+              web_icon="controle_combustivel,static/description/icon.png"/>
+
+    <!-- Menu Dashboard -->
+    <menuitem id="menu_controle_combustivel_dashboard"
+              name="Dashboard"
+              parent="menu_controle_combustivel_root"
+              action="action_dashboard_combustivel"
+              sequence="5"/>
+
+    <!-- Menu Relatórios -->
+    <menuitem id="menu_controle_combustivel_relatorios"
+              name="Relatórios"
+              parent="menu_controle_combustivel_root"
+              sequence="8"/>
+
+    <!-- Submenu Gráficos -->
+    <menuitem id="menu_graph_consumo_veiculo"
+              name="Consumo por Veículo"
+              parent="menu_controle_combustivel_relatorios"
+              action="action_graph_consumo_veiculo"
+              sequence="10"/>
+
+    <menuitem id="menu_graph_evolucao"
+              name="Evolução do Consumo"
+              parent="menu_controle_combustivel_relatorios"
+              action="action_graph_evolucao_temporal"
+              sequence="20"/>
+
+    <menuitem id="menu_graph_motorista"
+              name="Consumo por Motorista"
+              parent="menu_controle_combustivel_relatorios"
+              action="action_graph_motorista"
+              sequence="30"/>
+
+    <menuitem id="menu_pivot_analise"
+              name="Análise Detalhada"
+              parent="menu_controle_combustivel_relatorios"
+              action="action_pivot_analise"
+              sequence="40"/>
+
+    <!-- Menu Operações -->
+    <menuitem id="menu_controle_combustivel_operacoes"
+              name="Operações"
+              parent="menu_controle_combustivel_root"
+              sequence="10"/>
+
+    <!-- Menu Abastecimentos -->
+    <menuitem id="menu_controle_abastecimento"
+              name="Abastecimentos"
+              parent="menu_controle_combustivel_operacoes"
+              action="action_abastecimento"
+              sequence="10"/>
+
+    <!-- Menu Entradas de Combustível -->
+    <menuitem id="menu_entrada_combustivel"
+              name="Entradas de Combustível"
+              parent="menu_controle_combustivel_operacoes"
+              action="action_entrada_combustivel"
+              sequence="20"/>
+
+    <!-- Menu Configurações -->
+    <menuitem id="menu_controle_combustivel_config"
+              name="Configurações"
+              parent="menu_controle_combustivel_root"
+              sequence="90"
+              groups="controle_combustivel.group_combustivel_admin"/>
+
+    <!-- Menu Estoque -->
+    <menuitem id="menu_estoque_combustivel"
+              name="Estoque de Combustível"
+              parent="menu_controle_combustivel_config"
+              action="action_estoque_combustivel"
+              sequence="10"/>
+</odoo>
